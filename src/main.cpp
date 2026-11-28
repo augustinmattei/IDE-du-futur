@@ -1,8 +1,7 @@
 #include "../include/App.hpp"
 
 int main() {
-    StumperIDE::StumperIDEApp app;
-
+    StumperIDE::App app;
     app.Run();
     return 0;
 }

@@ -7,7 +7,5 @@ add_executable(${BINARY} ${src})
 
 target_include_directories(${BINARY} PUBLIC ${CMAKE_SOURCE_DIR}/include)
 target_link_libraries(${BINARY}
-    PRIVATE ftxui::screen
-    PRIVATE ftxui::dom
-    PRIVATE ftxui::component
+    PRIVATE cpptui::cpptui
 )

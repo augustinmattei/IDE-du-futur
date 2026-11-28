@@ -1,69 +1,19 @@
 #include "../include/App.hpp"
-#include "../include/TextEditingZone.hpp"
-#include <ftxui/component/app.hpp>
-#include <ftxui/component/component.hpp>
-#include <ftxui/dom/elements.hpp>
-#include <ftxui/dom/node.hpp>
-#include <ftxui/screen/screen.hpp>
 #include <memory>
 
-StumperIDE::StumperIDEApp::StumperIDEApp()
-    :   _textEditor(ftxui::Make<TextEditingZone>()),
-        _screen(ftxui::App::Fullscreen())
+StumperIDE::App::App() : _root(std::make_shared<cpptui::Tabs>()),
+                         _rootBorder(std::make_shared<cpptui::Border>(cpptui::BorderStyle::Rounded)),
+                         _editor(std::make_unique<EditorComponent>())
 {
-    _bodyContainer = ftxui::Container::Horizontal({
-        _textEditor,
-    });
+    _root->add_tab("Editor", _editor->layout);
+    _root->set_responsive(true, true, true);
 
-    _mainContainer = ftxui::Container::Vertical({
-        _bodyContainer,
-    });
+    _rootBorder->add(_root);
 
-    _rootContainer = ftxui::Container::Tab({
-        _mainContainer
-    }, &_focusedLayer);
-
-    _renderer = ftxui::Renderer(_rootContainer, [this] { return Render(); });
-
-    _globalShortcuts = ftxui::CatchEvent(_renderer, [this](ftxui::Event event) { return HandleGlobalEvent(event); });
-
-    FocusTextEditingZone();
+    _App.register_exit_key('q');
 }
 
-ftxui::Element StumperIDE::StumperIDEApp::Render()
+void StumperIDE::App::Run()
 {
-    const auto editor = std::static_pointer_cast<TextEditingZone>(_textEditor);
-
-    ftxui::Element workspace = _textEditor->Render() | ftxui::xflex;
-
-    ftxui::Element layout = ftxui::vbox({
-        ftxui::text("StumperIDE v0.0.1 - IDE le plus performant de ton quartier") | ftxui::bold,
-        ftxui::separator(),
-        workspace | ftxui::yflex,
-        ftxui::separator(),
-        ftxui::text(" File: " + editor->CurrentFilePath())
-    });
-
-    return layout;
-
-    // ftxui::Elements layers = {layout};
-
-    // return ftxui::dbox(std::move(layers));
-}
-
-void StumperIDE::StumperIDEApp::Run()
-{
-    _screen.ForceHandleCtrlC(false);
-    _screen.Loop(_globalShortcuts);
-}
-
-void StumperIDE::StumperIDEApp::FocusTextEditingZone()
-{
-    _focusedLayer = 0;
-    _textEditor->TakeFocus();
-}
-
-bool StumperIDE::StumperIDEApp::HandleGlobalEvent(ftxui::Event event)
-{
-    return false;
+    _App.run(_rootBorder);
 }
