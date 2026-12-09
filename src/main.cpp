@@ -1,8 +1,7 @@
-#include "../include/StumperIDE.hpp"
+#include "../include/App.hpp"
 
 int main() {
-    StumperIDE::MainWindow mainWindow;
-
-    mainWindow.Run();
+    StumperIDE::App app;
+    app.Run();
     return 0;
 }
