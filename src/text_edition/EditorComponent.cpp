@@ -20,7 +20,7 @@ StumperIDE::EditorComponent::EditorComponent() : _opened_files_selector(std::mak
 
     auto default_text_area = std::make_shared<cpptui::TextArea>();
 
-    default_text_area->set_text("c'est un test");
+    default_text_area->set_text("Enter text...");
     default_text_area->accepts_tab = true;
     default_text_area->on_cursor_move = std::bind(&StumperIDE::EditorComponent::_on_cursor_move, this, std::placeholders::_1, std::placeholders::_2);
 
